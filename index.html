@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCode Academy</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081872.png" type="image/png">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin:0;
+      font-family:'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    canvas#bg { position:fixed; top:0; left:0; z-index:-1; }
+
+    header {
+      text-align:center;
+      padding:50px 20px;
+    }
+
+    header h1 { font-size:38px; letter-spacing:1px; }
+
+    nav {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+      padding:10px;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    nav button {
+      background:rgba(255,255,255,0.1);
+      border:none;
+      color:white;
+      padding:10px 20px;
+      border-radius:30px;
+      cursor:pointer;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav button:hover {
+      background:#22c55e;
+      transform:scale(1.1);
+    }
+
+    .container { padding:25px; max-width:1200px; margin:auto; }
+
+    .card {
+      background:rgba(255,255,255,0.06);
+      padding:25px;
+      margin:20px 0;
+      border-radius:18px;
+      backdrop-filter: blur(25px);
+      box-shadow:0 15px 45px rgba(0,0,0,0.7);
+      transition:0.3s;
+    }
+
+    .card:hover { transform:translateY(-5px); }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+
+    .module {
+      background:rgba(255,255,255,0.1);
+      padding:22px;
+      border-radius:14px;
+      cursor:pointer;
+      text-align:center;
+      font-weight:500;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .module:hover {
+      background:#22c55e;
+      transform:translateY(-7px);
+      box-shadow:0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .progress { height:20px; background:rgba(255,255,255,0.2); border-radius:12px; overflow:hidden; margin-top:12px; }
+
+    .progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#4ade80); transition:0.5s; }
+
+    .chatbox { background:rgba(0,0,0,0.55); padding:12px; border-radius:12px; height:220px; overflow-y:auto; margin-bottom:10px; }
+
+    input { width:100%; padding:12px; margin-top:10px; border:none; border-radius:10px; }
+
+    button.primary { width:100%; margin-top:12px; padding:12px; border:none; border-radius:10px; background:#22c55e; color:white; cursor:pointer; transition:0.3s; font-weight:500; }
+    button.primary:hover { background:#16a34a; transform:scale(1.03); }
+
+    footer { text-align:center; padding:20px; opacity:0.7; font-size:14px; border-top:1px solid rgba(255,255,255,0.2); margin-top:30px; }
+
+    .hidden { display:none; }
+
+    @media (max-width:600px) {
+      header h1 { font-size:26px; }
+    }
+
+    /* Optional branding */
+    .logo { width:50px; vertical-align:middle; margin-right:10px; }
+
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <img class="logo" src="https://cdn-icons-png.flaticon.com/512/3081/3081872.png" alt="Logo AutoCode Academy">
+  <h1>AutoCode Academy</h1>
+  <p id="typing"></p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Accueil</button>
+  <button onclick="showPage('courses')">Cours</button>
+  <button onclick="showPage('simulator')">Simulateur</button>
+  <button onclick="showPage('dashboard')">Progression</button>
+  <button onclick="showPage('ai')">Assistant IA</button>
+</nav>
+
+<div class="container">
+
+<div id="home" class="card">
+  <h2>Bienvenue 👋</h2>
+  <p>Plateforme immersive et professionnelle pour maîtriser le diagnostic ECU.</p>
+</div>
+
+<div id="courses" class="card hidden">
+  <h2>Modules disponibles</h2>
+  <div class="grid">
+    <div class="module" onclick="completeCourse()">Introduction ECU</div>
+    <div class="module" onclick="completeCourse()">Outils</div>
+    <div class="module" onclick="completeCourse()">Diagnostic</div>
+    <div class="module" onclick="completeCourse()">Cas pratique</div>
+  </div>
+</div>
+
+<div id="simulator" class="card hidden">
+  <h2>Simulateur ECU ⚙️</h2>
+  <button class="primary" onclick="simulate()">Simuler une panne</button>
+  <p id="simResult"></p>
+</div>
+
+<div id="dashboard" class="card hidden">
+  <h2>Votre progression 📊</h2>
+  <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+  <p id="progressText">0%</p>
+</div>
+
+<div id="ai" class="card hidden">
+  <h2>Assistant IA 🤖</h2>
+  <div class="chatbox" id="chat"></div>
+  <input id="input" placeholder="Décrivez un problème ECU...">
+  <button class="primary" onclick="askAI()">Envoyer</button>
+</div>
+
+</div>
+
+<footer>
+  AutoCode Academy © 2026 - Tous droits réservés
+</footer>
+
+<script>
+let progress = 0;
+const text = "Plateforme professionnelle de diagnostic automobile";
+let i = 0;
+function type() { if(i<text.length){ document.getElementById('typing').innerHTML+=text.charAt(i); i++; setTimeout(type,40);}}
+type();
+
+function showPage(page){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');}
+function completeCourse(){progress=Math.min(progress+25,100);document.getElementById('progressBar').style.width=progress+'%';document.getElementById('progressText').innerText=progress+'%';}
+function simulate(){const errors=["Capteur MAF défectueux","Problème ECU","Sonde O2 HS","Injection défaillante"];document.getElementById('simResult').innerText=errors[Math.floor(Math.random()*errors.length)];}
+function askAI(){const input=document.getElementById('input');const chat=document.getElementById('chat');if(!input.value.trim())return;let response="Analyse en cours...";if(input.value.toLowerCase().includes("moteur"))response="Vérifier injection et capteurs.";else if(input.value.toLowerCase().includes("démarre"))response="Problème batterie ou démarreur.";else response="Analyse ECU nécessaire, vérifier capteurs et câblage.";chat.innerHTML+=`<p><b>Vous:</b> ${input.value}</p>`;chat.innerHTML+=`<p><b>IA:</b> ${response}</p>`;chat.scrollTop=chat.scrollHeight;input.value="";}
+
+const canvas=document.getElementById('bg');const ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;let particles=[];for(let i=0;i<150;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});}function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="white";particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y+=0.6;if(p.y>canvas.height)p.y=0;});requestAnimationFrame(animate);}animate();
+</script>
+
+</body>
+</html>
